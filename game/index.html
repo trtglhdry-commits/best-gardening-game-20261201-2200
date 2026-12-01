@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sunpatch Garden — a pocket gardening game</title>
+<link rel="stylesheet" href="./style.css">
+</head>
+<body>
+<div id="app">
+  <header id="topbar">
+    <div class="brand">☀ Sunpatch Garden</div>
+    <div class="stat"><span class="stat-label">Day</span><span id="dayLabel">Day 1 of 28</span></div>
+    <div class="stat"><span class="stat-label">Season</span><span id="seasonLabel" class="season-chip">Spring · Day 1 of 7</span></div>
+    <div class="stat"><span class="stat-label">Coins</span><span id="coinsLabel">40 coins</span></div>
+    <div class="stat weather"><span class="stat-label">Weather</span><span id="weatherLabel">Sunny</span></div>
+    <button id="muteBtn" class="btn ghost" type="button">Sound on</button>
+    <button id="endDayBtn" class="btn primary" type="button">End Day ⏾</button>
+  </header>
+
+  <div id="middle">
+    <aside id="leftPanel" class="panel">
+      <section>
+        <h2>Tools</h2>
+        <div class="tool-row">
+          <button id="tool-hand" class="tool-btn" type="button" title="Harvest ripe crops, pull weeds (H)">✋ Hand</button>
+          <button id="tool-water" class="tool-btn active" type="button" title="Water a bed to 100% (W)">💧 Watering Can</button>
+          <button id="tool-trowel" class="tool-btn" type="button" title="Plant the selected seed (T)">🌱 Trowel</button>
+        </div>
+        <p id="hintLine" class="hint">Click a bed to water its soil to 100%.</p>
+      </section>
+      <section>
+        <h2>Seed Shelf</h2>
+        <p class="panel-note">Click a seed to plant it. Out of seeds? Click again to buy one.</p>
+        <div id="seedList"></div>
+      </section>
+      <section>
+        <h2>Harvest Basket</h2>
+        <div id="harvestList"></div>
+      </section>
+    </aside>
+
+    <main id="gardenWrap">
+      <canvas id="garden" aria-label="Sunpatch Garden: twelve beds of soil with crops at different stages of growth"></canvas>
+      <div id="titleScreen" class="overlay"></div>
+      <div id="daySummary" class="overlay card"></div>
+    </main>
+
+    <aside id="rightPanel" class="panel">
+      <section>
+        <h2>Season Calendar</h2>
+        <div id="calendarGrid" class="calendar"></div>
+        <p id="bonusLine" class="bonus"></p>
+      </section>
+      <section>
+        <h2>How the garden works</h2>
+        <ul class="rules">
+          <li>💧 Watered soil grows a full day; dry soil only half.</li>
+          <li>🌧 Rain waters every bed for free.</li>
+          <li>🌿 Weeds stop a bed growing — pull them with the hand.</li>
+          <li>⭐ Each season doubles one crop. Plant for the season!</li>
+          <li>🏆 Reach <b>150 coins</b> by Day 28 to win the harvest.</li>
+        </ul>
+      </section>
+      <section>
+        <h2>Controls</h2>
+        <p class="controls">Click a bed to work it · <b>1–4</b> pick a seed · <b>H</b> hand · <b>W</b> can · <b>T</b> trowel · <b>Space</b> end day · <b>M</b> mute</p>
+      </section>
+      <p id="goalLabel" class="goal"></p>
+    </aside>
+  </div>
+
+  <footer id="bottombar">
+    <span id="messageLine">Welcome to Sunpatch Garden!</span>
+    <span class="foot-note">Sunpatch Garden — an original game. No network, no files beyond this folder.</span>
+  </footer>
+</div>
+<p id="status" role="status" aria-live="polite"></p>
+<script type="module" src="./main.js"></script>
+</body>
+</html>
